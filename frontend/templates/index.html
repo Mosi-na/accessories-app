@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Accessories AI</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --bg: #f5f7fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+        }
+        #app-container {
+            width: 100%;
+            max-width: 450px; /* Mobile width */
+            background: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            height: 100%;
+            position: relative;
+        }
+        header {
+            background: white;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #chat-window {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+        .message.assistant {
+            background: #f0f2f6;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .message.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        #input-area {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        
+        /* Product Carousel */
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 5px 0;
+            margin-top: 10px;
+        }
+        .product-card {
+            min-width: 200px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: white;
+            padding: 10px;
+            flex-shrink: 0;
+        }
+        .product-name { font-weight: bold; font-size: 0.9em; margin-bottom: 5px; }
+        .product-brand { font-size: 0.8em; color: #666; margin-bottom: 5px; }
+        .product-price { color: var(--accent); font-weight: bold; }
+        .add-btn {
+            width: 100%;
+            margin-top: 8px;
+            background: white;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 5px;
+        }
+        .add-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Loading */
+        .typing {
+            font-size: 0.8em;
+            color: #888;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <header>
+        <span>LuxeBot 💎</span>
+        <span id="cart-indicator">🛒 0</span>
+    </header>
+    
+    <div id="chat-window">
+        <div class="message assistant">
+            Hello! I'm your style assistant. Looking for a new bag, watch, or some jewelry today?
+        </div>
+    </div>
+    
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="Type a message..." onkeypress="handleKey(event)">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    const chatWindow = document.getElementById('chat-window');
+    const userInput = document.getElementById('user-input');
+    const cartIndicator = document.getElementById('cart-indicator');
+    let cartCount = 0;
+
+    function handleKey(e) {
+        if (e.key === 'Enter') sendMessage();
+    }
+
+    async function sendMessage() {
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        // Add User Message
+        appendMessage(text, 'user');
+        userInput.value = '';
+
+        // Typing indicator
+        const loadingId = appendLoading();
+        scrollToBottom();
+
+        try {
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ message: text, user_id: 'guest_web' })
+            });
+            const data = await response.json();
+            
+            removeMessage(loadingId);
+            appendMessage(data.text, 'assistant');
+            
+            // Handle UI Signals
+            if (data.ui === 'carousel' && data.data.products) {
+                appendCarousel(data.data.products);
+            }
+            if (data.ui === 'cart_toast') {
+                updateCart(data.data.cart_count);
+            }
+            
+            scrollToBottom();
+        } catch (e) {
+            console.error(e);
+            removeMessage(loadingId);
+            appendMessage("Sorry, connection error.", 'assistant');
+        }
+    }
+
+    function appendMessage(text, role) {
+        const div = document.createElement('div');
+        div.className = `message ${role}`;
+        
+        // Convert simplified markdown bold to b tags
+        div.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+        
+        chatWindow.appendChild(div);
+        return div;
+    }
+
+    function appendLoading() {
+        const div = document.createElement('div');
+        div.id = 'loading-' + Date.now();
+        div.className = 'typing';
+        div.innerText = 'Typing...';
+        chatWindow.appendChild(div);
+        return div.id;
+    }
+
+    function removeMessage(id) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+    }
+
+    function appendCarousel(products) {
+        const carousel = document.createElement('div');
+        carousel.className = 'carousel';
+        
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-name">${p.name}</div>
+                <div class="product-brand">${p.brand} | ${p.category}</div>
+                <div class="product-price">$${p.price}</div>
+                <div style="font-size:0.8em; color:#555; margin:5px 0;">${p.description.substring(0,50)}...</div>
+                <button class="add-btn" onclick="quickAdd('${p.name}')">Add to Cart</button>
+            `;
+            carousel.appendChild(card);
+        });
+        
+        chatWindow.appendChild(carousel);
+    }
+    
+    function quickAdd(productName) {
+        userInput.value = `Add ${productName} to cart`;
+        sendMessage();
+    }
+
+    function updateCart(count) {
+        if (count !== undefined) {
+             cartCount = count;
+             cartIndicator.innerText = `🛒 ${cartCount}`;
+        }
+    }
+
+    function scrollToBottom() {
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+</script>
+
+</body>
+</html>

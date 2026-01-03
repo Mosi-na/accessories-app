@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Luxe Accessories{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Load Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Luxe Accessories</div>
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/shop">Shop</a>
+                    <a href="#">About</a>
+                    <a href="#">Cart (0)</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Chat Widget -->
+    <div id="chat-widget-container">
+        <!-- Chat Box -->
+        <div id="chat-box">
+            <div class="chat-header">
+                <span>Personal Stylist</span>
+                <span class="close-chat">&times;</span>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="msg assistant">
+                    Welcome to Luxe Accessories! I'm here to help you find the perfect item. Looking for anything
+                    specific?
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type here...">
+                <button id="send-btn">Send</button>
+            </div>
+        </div>
+
+        <!-- Toggle Button -->
+        <button id="chat-toggle">
+            💬
+        </button>
+    </div>
+
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+
+</html>

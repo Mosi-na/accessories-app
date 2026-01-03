@@ -1,0 +1,136 @@
+[
+  {
+    "id": "p1",
+    "name": "Classic Leather Tote",
+    "category": "bags",
+    "price": 120.00,
+    "brand": "UrbanCarry",
+    "color": "brown",
+    "tags": [
+      "leather",
+      "work",
+      "spacious",
+      "tote"
+    ],
+    "description": "A durable, genuine leather tote bag perfect for the daily commute. Features a padded laptop compartment.",
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p2",
+    "name": "Gold Aviator Sunglasses",
+    "category": "sunglasses",
+    "price": 85.00,
+    "brand": "SunRay",
+    "color": "gold",
+    "tags": [
+      "metal",
+      "classic",
+      "uv400",
+      "aviator"
+    ],
+    "description": "Timeless aviator style with gold-tone frames and polarized lenses for maximum UV protection.",
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p3",
+    "name": "Silver Mesh Watch",
+    "category": "watches",
+    "price": 150.00,
+    "brand": "ChronoMinimal",
+    "color": "silver",
+    "tags": [
+      "minimalist",
+      "water-resistant",
+      "analog",
+      "mesh"
+    ],
+    "description": "Sleek analog watch with a stainless steel mesh strap. Water-resistant up to 50m.",
+    "rating": 4.2,
+    "image": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p4",
+    "name": "Pearl Drop Earrings",
+    "category": "jewelry",
+    "price": 45.00,
+    "brand": "LuxeGems",
+    "color": "white",
+    "tags": [
+      "elegant",
+      "pearl",
+      "gold-plated",
+      "earrings"
+    ],
+    "description": "Elegant freshwater pearls suspended from 14k gold-plated hooks.",
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p5",
+    "name": "Canvas Weekender Bag",
+    "category": "bags",
+    "price": 95.00,
+    "brand": "UrbanCarry",
+    "color": "navy",
+    "tags": [
+      "travel",
+      "canvas",
+      "duffle",
+      "weekend"
+    ],
+    "description": "Rugged canvas duffle bag with leather trim. Perfect for short getaways.",
+    "rating": 4.4,
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p6",
+    "name": "Rose Gold Smartwatch",
+    "category": "watches",
+    "price": 220.00,
+    "brand": "TechTime",
+    "color": "rose gold",
+    "tags": [
+      "digital",
+      "smart",
+      "fitness",
+      "waterproof"
+    ],
+    "description": "Advanced smartwatch with health tracking, notifications, and a vibrant AMOLED display.",
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p7",
+    "name": "Black Leather Belt",
+    "category": "belts",
+    "price": 35.00,
+    "brand": "UrbanCarry",
+    "color": "black",
+    "tags": [
+      "formal",
+      "leather",
+      "classic"
+    ],
+    "description": "Genuine leather belt with a polished silver buckle. A wardrobe staple.",
+    "rating": 4.3,
+    "image": "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "p8",
+    "name": "Cat Eye Sunglasses",
+    "category": "sunglasses",
+    "price": 60.00,
+    "brand": "SunRay",
+    "color": "tortoise",
+    "tags": [
+      "retro",
+      "fashion",
+      "statement"
+    ],
+    "description": "Bold cat-eye frames with a tortoiseshell pattern. Adds a touch of vintage glamour.",
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80"
+  }
+]
